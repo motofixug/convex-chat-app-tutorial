@@ -1,3 +1,6 @@
+import { useQuery, useMutation } from "convex/react";
+import { api } from "../convex/_generated/api";
+
 import { useEffect, useState } from "react";
 import { faker } from "@faker-js/faker";
 
@@ -5,11 +8,13 @@ import { faker } from "@faker-js/faker";
 const NAME = getOrSetFakeName();
 
 export default function App() {
-  const messages = [
-    { _id: "1", user: "Alice", body: "Good morning!" },
-    { _id: "2", user: NAME, body: "Beautiful sunrise today" },
-  ];
-  // TODO: Add mutation hook here.
+  // telling the Convex client library to subscribe to your getMessages function.
+  // Anytime there are new messages to show the query function is automatically rerun.
+  // The result is put in const messages variable and React rerenders your UI component to show the latest messages.
+  const messages = useQuery(api.chat.getMessages);
+
+  // gives my frontend app a handle to the mutation function
+  const sendMessage = useMutation(api.chat.sendMessage);
 
   const [newMessageText, setNewMessageText] = useState("");
 
@@ -41,7 +46,10 @@ export default function App() {
       <form
         onSubmit={async (e) => {
           e.preventDefault();
-          alert("Mutation not implemented yet");
+
+          // calls the mutation with the proper parameters.
+          await sendMessage({user: NAME, body: newMessageText});
+
           setNewMessageText("");
         }}
       >

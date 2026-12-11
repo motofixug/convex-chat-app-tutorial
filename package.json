@@ -2,7 +2,9 @@
   "name": "convex-tutorial",
   "version": "0.0.0",
   "scripts": {
-    "dev": "convex dev --start 'vite --open'",
+    "dev": "convex dev --start \"vite --open\"",
+    "dev:frontend": "vite --open",
+    "dev:backend": "convex dev",
     "build": "tsc && vite build"
   },
   "dependencies": {
